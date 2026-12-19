@@ -1,27 +1,39 @@
 import 'package:flutter/material.dart';
+
 import 'home.dart'; // memakai PostData & PostCard dari homepage
 
 // ---------- Data dummy profil ----------
 const _name = 'Long Afternoon';
 const _handle = '@long_afternoon';
-const _avatarUrl = 'https://i.pravatar.cc/300?img=47';
-const _coverUrl = 'https://picsum.photos/seed/cover/900/600';
-
-final _photos = List.generate(
-    5, (i) => 'https://picsum.photos/seed/photo$i/600/600');
-final _videos = List.generate(
-    3, (i) => 'https://picsum.photos/seed/video$i/600/800');
+const _coverImage = 'assets/images/long_afternoon_cover.jpg';
+const _photos = [
+  'assets/images/long_afternoon_photo_1.jpg',
+  'assets/images/long_afternoon_photo_2.jpg',
+  'assets/images/long_afternoon_photo_3.jpg',
+  'assets/images/long_afternoon_photo_4.jpg',
+  'assets/images/long_afternoon_photo_5.jpg',
+];
+const _videos = [
+  'assets/images/long_afternoon_video_1.jpg',
+  'assets/images/long_afternoon_video_2.jpg',
+  'assets/images/long_afternoon_video_3.jpg',
+];
+const _profilePosts = [
+  'assets/images/long_afternoon_post_1.jpg',
+  'assets/images/long_afternoon_post_2.jpg',
+  'assets/images/long_afternoon_post_3.jpg',
+];
 
 final _myPosts = List.generate(
   3,
   (i) => PostData(
     'long_afternoon',
     'Tasikmalaya, Jawa Barat',
-    'Sore hari yang tenang 🌇 #longafternoon #photo #travel' ,
+    'Sore hari yang tenang 🌇 #longafternoon #photo #travel',
     340 + i * 52,
     12 + i * 4,
-    _avatarUrl,
-    'https://picsum.photos/seed/mypost$i/800/800',
+    profileAvatarPath,
+    _profilePosts[i],
   ),
 );
 
@@ -47,8 +59,10 @@ class ProfilePage extends StatelessWidget {
           const Divider(height: 1, color: Color(0xFFEFEFEF)),
           const Padding(
             padding: EdgeInsets.fromLTRB(16, 16, 16, 4),
-            child: Text('Postingan',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+            child: Text(
+              'Postingan',
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+            ),
           ),
           for (final p in _myPosts) PostCard(post: p),
         ],
@@ -66,11 +80,7 @@ class _Header extends StatelessWidget {
     return Stack(
       children: [
         // Cover
-        SizedBox(
-          height: 230,
-          width: double.infinity,
-          child: _Img(_coverUrl),
-        ),
+        SizedBox(height: 230, width: double.infinity, child: _Img(_coverImage)),
         // Tombol atas
         SafeArea(
           child: Padding(
@@ -95,22 +105,27 @@ class _Header extends StatelessWidget {
           ),
           child: Column(
             children: [
-              const Text(_name,
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+              const Text(
+                _name,
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+              ),
               const SizedBox(height: 2),
               const Text(_handle, style: TextStyle(color: Colors.grey)),
               const SizedBox(height: 10),
               Wrap(
                 spacing: 8,
                 children: ['#travel', '#photo', '#instagram', '#longafternoon']
-                    .map((t) => Chip(
-                          label: Text(t, style: const TextStyle(fontSize: 12)),
-                          visualDensity: VisualDensity.compact,
-                          backgroundColor: const Color(0xFFF2F2F2),
-                          side: BorderSide.none,
-                          shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(20)),
-                        ))
+                    .map(
+                      (t) => Chip(
+                        label: Text(t, style: const TextStyle(fontSize: 12)),
+                        visualDensity: VisualDensity.compact,
+                        backgroundColor: const Color(0xFFF2F2F2),
+                        side: BorderSide.none,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                      ),
+                    )
                     .toList(),
               ),
               const SizedBox(height: 14),
@@ -131,7 +146,8 @@ class _Header extends StatelessWidget {
                       style: FilledButton.styleFrom(
                         backgroundColor: const Color(0xFF0095F6),
                         shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10)),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
                       ),
                       child: const Text('Follow'),
                     ),
@@ -143,7 +159,8 @@ class _Header extends StatelessWidget {
                       style: OutlinedButton.styleFrom(
                         foregroundColor: Colors.black,
                         shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10)),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
                       ),
                       child: const Text('Pesan'),
                     ),
@@ -162,10 +179,7 @@ class _Header extends StatelessWidget {
             child: CircleAvatar(
               radius: 49,
               backgroundColor: Colors.white,
-              child: CircleAvatar(
-                radius: 45,
-                backgroundImage: AssetImage('assets/images/afternoon.jpg'),
-              ),
+              child: LocalAvatar(assetPath: profileAvatarPath, radius: 45),
             ),
           ),
         ),
@@ -174,20 +188,26 @@ class _Header extends StatelessWidget {
   }
 
   Widget _roundBtn(IconData icon) => Container(
-        margin: const EdgeInsets.only(top: 4),
-        decoration: const BoxDecoration(
-            color: Colors.black38, shape: BoxShape.circle),
-        child: IconButton(
-            onPressed: () {}, icon: Icon(icon, color: Colors.white)),
-      );
+    margin: const EdgeInsets.only(top: 4),
+    decoration: const BoxDecoration(
+      color: Colors.black38,
+      shape: BoxShape.circle,
+    ),
+    child: IconButton(
+      onPressed: () {},
+      icon: Icon(icon, color: Colors.white),
+    ),
+  );
 
   Widget _stat(String value, String label) => Column(
-        children: [
-          Text(value,
-              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-          Text(label, style: const TextStyle(color: Colors.grey, fontSize: 12)),
-        ],
-      );
+    children: [
+      Text(
+        value,
+        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+      ),
+      Text(label, style: const TextStyle(color: Colors.grey, fontSize: 12)),
+    ],
+  );
 }
 
 // ---------- Judul section + panah ----------
@@ -202,12 +222,15 @@ class _SectionTitle extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 4, 8, 8),
       child: Row(
         children: [
-          Text(title,
-              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+          Text(
+            title,
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+          ),
           const Spacer(),
           IconButton(
-              onPressed: onTap,
-              icon: const Icon(Icons.arrow_forward_ios, size: 16)),
+            onPressed: onTap,
+            icon: const Icon(Icons.arrow_forward_ios, size: 16),
+          ),
         ],
       ),
     );
@@ -221,10 +244,12 @@ class _PhotoGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Widget tile(int i) => AspectRatio(
-          aspectRatio: 1,
-          child: ClipRRect(
-              borderRadius: BorderRadius.circular(8), child: _Img(_photos[i])),
-        );
+      aspectRatio: 1,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(8),
+        child: _Img(_photos[i]),
+      ),
+    );
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -237,17 +262,21 @@ class _PhotoGrid extends StatelessWidget {
             flex: 2,
             child: Column(
               children: [
-                Row(children: [
-                  Expanded(child: tile(1)),
-                  const SizedBox(width: 6),
-                  Expanded(child: tile(2)),
-                ]),
+                Row(
+                  children: [
+                    Expanded(child: tile(1)),
+                    const SizedBox(width: 6),
+                    Expanded(child: tile(2)),
+                  ],
+                ),
                 const SizedBox(height: 6),
-                Row(children: [
-                  Expanded(child: tile(3)),
-                  const SizedBox(width: 6),
-                  Expanded(child: tile(4)),
-                ]),
+                Row(
+                  children: [
+                    Expanded(child: tile(3)),
+                    const SizedBox(width: 6),
+                    Expanded(child: tile(4)),
+                  ],
+                ),
               ],
             ),
           ),
@@ -279,8 +308,11 @@ class _VideoRow extends StatelessWidget {
               children: [
                 _Img(_videos[i]),
                 const Center(
-                  child: Icon(Icons.play_circle_fill,
-                      color: Colors.white70, size: 40),
+                  child: Icon(
+                    Icons.play_circle_fill,
+                    color: Colors.white70,
+                    size: 40,
+                  ),
                 ),
               ],
             ),
@@ -293,20 +325,11 @@ class _VideoRow extends StatelessWidget {
 
 // ---------- Gambar dengan placeholder ----------
 class _Img extends StatelessWidget {
-  final String url;
-  const _Img(this.url);
+  final String assetPath;
+  const _Img(this.assetPath);
 
   @override
   Widget build(BuildContext context) {
-    return Image.network(
-      url,
-      fit: BoxFit.cover,
-      loadingBuilder: (c, child, progress) =>
-          progress == null ? child : Container(color: const Color(0xFFEFEFEF)),
-      errorBuilder: (c, e, s) => Container(
-        color: const Color(0xFFEFEFEF),
-        child: const Icon(Icons.broken_image_outlined),
-      ),
-    );
+    return LocalAssetImage(path: assetPath, fit: BoxFit.cover);
   }
 }

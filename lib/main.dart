@@ -78,18 +78,11 @@ class _MainScreenState extends State<MainScreen> {
                 activeIcon: Icon(Icons.add_box),
                 label: 'Tambah'),
             BottomNavigationBarItem(
-                icon: Icon(Icons.plus_one_outlined),
-                activeIcon: Icon(Icons.plus_one),
-                label: 'Inbox'),
-            BottomNavigationBarItem(
                 icon: Icon(Icons.sms_outlined),
                 activeIcon: Icon(Icons.sms),
                 label: 'Inbox'),
             BottomNavigationBarItem(
-                icon: CircleAvatar(
-                    radius: 13,
-                    backgroundImage:
-                        AssetImage('assets/images/afternoon.jpg')),
+                icon: LocalAvatar(assetPath: profileAvatarPath, radius: 13),
                 label: 'Profil'),
           ],
         ),
